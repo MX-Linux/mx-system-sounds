@@ -62,7 +62,7 @@ private slots:
     void on_checkbox_inputsounds_clicked();
     void on_checkbox_login_clicked();
     void on_checkbox_logout_clicked();
-    void on_comboBox_theme_activated(const QString &arg1);
+    void on_comboBox_theme_textActivated(const QString &arg1);
 
 private:
     void playPreview(const QString &sound);

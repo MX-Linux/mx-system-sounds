@@ -551,7 +551,7 @@ void MainWindow::on_button_reset_logout_clicked()
     ui->buttonApply->setEnabled(true);
 }
 
-void MainWindow::on_comboBox_theme_activated(const QString &arg1)
+void MainWindow::on_comboBox_theme_textActivated(const QString &arg1)
 {
     //     When changing sound theme, set new default selections, unless custom sounds indicated by "theme_login" flags
     //     are set. also doesn't change selections if customsounds are previously defined in startupsound.conf or
