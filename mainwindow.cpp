@@ -483,27 +483,27 @@ void MainWindow::on_button_logout_sound_clicked()
     ui->buttonApply->setEnabled(true);
 }
 
+void MainWindow::playPreview(const QString &sound)
+{
+    if (preview.state() != QProcess::NotRunning) {
+        preview.kill();
+        if (!preview.waitForFinished(1000) && preview.state() != QProcess::NotRunning) {
+            return;
+        }
+    }
+    if (!sound.isEmpty() && sound != QLatin1String("None")) {
+        preview.start(QStringLiteral("play"), {sound});
+    }
+}
+
 void MainWindow::on_button_play_login_clicked()
 {
-
-    // Play the sound currently defined in the login selection box
-    qDebug() << " current login is ";
-    qDebug() << currentlogin;
-    runCmd(QStringLiteral("pkill"), {QStringLiteral("play")});
-    if (currentlogin != QLatin1String("None")) {
-        QProcess::startDetached(QStringLiteral("play"), {currentlogin});
-    }
+    playPreview(currentlogin);
 }
 
 void MainWindow::on_button_play_logout_clicked()
 {
-    // Play the sound currently defined in the logout selection box
-    qDebug() << " current logout is ";
-    qDebug() << currentlogout;
-    runCmd(QStringLiteral("pkill"), {QStringLiteral("play")});
-    if (currentlogout != QLatin1String("None")) {
-        QProcess::startDetached(QStringLiteral("play"), {currentlogout});
-    }
+    playPreview(currentlogout);
 }
 
 void MainWindow::on_button_reset_login_clicked()

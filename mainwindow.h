@@ -65,6 +65,8 @@ private slots:
     void on_comboBox_theme_activated(const QString &arg1);
 
 private:
+    void playPreview(const QString &sound);
+    QProcess preview;
     Ui::MainWindow *ui;
     QString currentlogin;
     QString currentlogout;
