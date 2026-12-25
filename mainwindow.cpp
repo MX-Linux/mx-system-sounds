@@ -441,17 +441,16 @@ void MainWindow::on_button_login_sound_clicked()
     // Select a user defined login sound
     QFileInfo sound_info(currentlogin);
     QString path = sound_info.exists() ? sound_info.absolutePath() : "/usr/share/sounds";
-    customloginsound = QFileDialog::getOpenFileName(this, tr("Select Sound File"), path,
-                                                    tr("Sound Files (*.mp3 *.m4a *.aac *.flac *.ogg *.oga *.wav)"));
-    QFileInfo file_info(customloginsound);
-    if (file_info.exists()) {
-        ui->button_login_sound->setText(file_info.baseName());
-        ui->button_login_sound->setToolTip(file_info.filePath());
-        currentlogin = customloginsound;
-        theme_login_flag = false;
-    } else {
-        currentlogin = defualtloginsound;
+    const QString selected = QFileDialog::getOpenFileName(
+        this, tr("Select Sound File"), path, tr("Sound Files (*.mp3 *.m4a *.aac *.flac *.ogg *.oga *.wav)"));
+    const QFileInfo file_info(selected);
+    if (!file_info.isFile()) {
+        return;
     }
+    ui->button_login_sound->setText(file_info.baseName());
+    ui->button_login_sound->setToolTip(file_info.filePath());
+    currentlogin = selected;
+    theme_login_flag = false;
 
     qDebug() << " current login is";
     qDebug() << currentlogin;
@@ -465,17 +464,16 @@ void MainWindow::on_button_logout_sound_clicked()
     // Choose a user defined logout sound.
     QFileInfo sound_info(currentlogout);
     QString path = sound_info.exists() ? sound_info.absolutePath() : "/usr/share/sounds";
-    customlogoutsound = QFileDialog::getOpenFileName(this, tr("Select Sound File"), path,
-                                                     tr("Sound Files (*.mp3 *.m4a *.aac *.flac *.ogg *.oga *.wav)"));
-    QFileInfo file_info(customlogoutsound);
-    if (file_info.exists()) {
-        ui->button_logout_sound->setText(file_info.baseName());
-        ui->button_logout_sound->setToolTip(file_info.filePath());
-        currentlogout = customlogoutsound;
-        theme_logout_flag = false;
-    } else {
-        currentlogout = defualtlogoutsound;
+    const QString selected = QFileDialog::getOpenFileName(
+        this, tr("Select Sound File"), path, tr("Sound Files (*.mp3 *.m4a *.aac *.flac *.ogg *.oga *.wav)"));
+    const QFileInfo file_info(selected);
+    if (!file_info.isFile()) {
+        return;
     }
+    ui->button_logout_sound->setText(file_info.baseName());
+    ui->button_logout_sound->setToolTip(file_info.filePath());
+    currentlogout = selected;
+    theme_logout_flag = false;
 
     qDebug() << " current logout is ";
     qDebug() << currentlogout;

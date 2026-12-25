@@ -70,8 +70,6 @@ private:
     Ui::MainWindow *ui;
     QString currentlogin;
     QString currentlogout;
-    QString customloginsound;
-    QString customlogoutsound;
     QString defualtloginsound;
     QString defualtlogoutsound;
     bool loginreset {};
